@@ -1,13 +1,31 @@
 let array = []
 
+function check(item){
+    if(array.includes(item)){
+        alert("Такой элемент уже существует! Введите что-то другое!")
+        console.warn(`Элемент ${item} уже существует! Введите что-то другое!`)
+    } else{
+        array.push(item)
+        console.log("Добавлен новый элемент массива: " + item)
+    }
+}
+
+function del(item) {
+    if(array.includes(item)){
+        array.splice(array.indexOf(item), 1)
+        console.log("Удалён элемент массива: " + item)
+    }else {
+        alert("Такого элемента нету в массиве!")
+        console.warn("Невозможно удалить элемент которго нет в массиве!")
+    }
+}
+
 while(true) { //Можно было с for Infinity
     let command = prompt("Введите команду: Например (add, Иван | del, Иван)")
     if(command.split(',')[0] == "add"){
-        array.includes(command.split(',')[1]) ? alert("Такой элемент уже существует! Введите что-то другое!") : array.push(command.split(',')[1])
-        array.includes(command.split(',')[1]) ? console.warn(`Элемент ${command.split(',')[1]} уже существует! Введите что-то другое!`) : console.log("Добавлен новый элемент массива: " + command.split(',')[1])
+        check(command.split(',')[1])
     }else if(command.split(',')[0] == "del"){
-            array.includes(command.split(',')[1]) ? array.splice(array.indexOf(command.split(',')[1]), 1) : alert("Такого элемента нету в массиве!")
-            array.includes(command.split(',')[1]) ? console.log("Удалён элемент массива: " + command.split(',')[1]) : console.warn("Невозможно удалить элемент которго нет в массиве!");  
+        del(command.split(',')[1])        
     }else if(command == "stop"){
         console.warn("Вы остановили процесс. Перезагрузите сайт что бы запустить процесс заново..");
         break
